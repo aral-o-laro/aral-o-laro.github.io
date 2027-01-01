@@ -25,6 +25,18 @@
     }).catch(() => {}); /* if GitHub is busy, the button still opens the releases page */
   }
 
+  /* tutorials open in a pop-up. The guides live in tutorial.html, and every guide keeps its own link */
+  const pop = d => { if (!d) return; d.showModal(); d.scrollTop = 0; d.querySelector('.x').onclick = () => d.close(); d.onclick = e => { if (e.target === d) d.close(); }; };
+  let guides;
+  all('[data-pop]').forEach(a => a.addEventListener('click', async e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); const id = a.hash.slice(1);
+    if (!$(id)) try { const r = await (guides ??= fetch('tutorial.html').then(x => x.ok ? x.text() : Promise.reject())); const d = new DOMParser().parseFromString(r, 'text/html').getElementById(id); if (!$(id)) document.body.append(document.importNode(d, true)); } catch { location.href = a.href; return; }
+    pop($(id)); $(id).addEventListener('close', () => a.focus({ preventScroll: true }), { once: true });
+  }));
+  const fromLink = () => { const d = location.hash && document.getElementById(location.hash.slice(1)); if (d && d.matches('dialog') && !d.open) pop(d); };
+  fromLink(); addEventListener('hashchange', fromLink);
+  all('[data-t]').forEach(b => b.onclick = () => { all('[data-t]').forEach(x => x.setAttribute('aria-pressed', x === b)); all('.tiles .tile').forEach(x => x.hidden = !!b.dataset.t && !x.classList.contains(b.dataset.t)); });
+
   /* support page */
   if ($('donate') && (S.gcashNumber || S.gcashQr || S.donateLink)) {
     $('donate').hidden = false; $('soon').hidden = true;
