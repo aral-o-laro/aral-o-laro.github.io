@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play online: free Aral o Laro lessons in your browser</title>
+<meta name="description" content="Try Aral o Laro in your browser. Build a PC on a budget, catch scam messages, or make a real web page for a karinderya. No download or account needed.">
+<link rel="canonical" href="https://aral-o-laro.github.io/play.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Aral o Laro"><meta property="og:title" content="Play online: free Aral o Laro lessons in your browser"><meta property="og:description" content="Try Aral o Laro in your browser. Build a PC on a budget, catch scam messages, or make a real web page for a karinderya. No download or account needed."><meta property="og:url" content="https://aral-o-laro.github.io/play.html"><meta property="og:image" content="https://aral-o-laro.github.io/img/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1b1626">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c9202f'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23ffd23c' stroke-width='6'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/bungee.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Aral o Laro", "item": "https://aral-o-laro.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Play online", "item": "https://aral-o-laro.github.io/play.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Main"><a href="./">Aral o Laro</a><ul><li><a href="./">Home</a></li><li><a href="play.html" aria-current="page">Play online</a></li><li><a href="tutorial.html">Tutorial</a></li><li><a href="patch-notes.html">Patch notes</a></li><li><a href="faq.html">Q&amp;A</a></li><li><a href="feedback.html">Feedback</a></li><li><a href="support.html">Support us</a></li></ul></nav>
+<main id="main"><div class="band red"><h1>Play online</h1><p>Three short school labs you can play now on a phone or computer. They are in Taglish, and you don't need an account.</p></div>
+<section><div class="wrap"><div class="games"><button data-play="it-0"><b>Bumuo ng PC</b><span>Pick parts that fit together, have enough power, and stay within your client's budget.</span><u>Play</u></button><button data-play="it-8"><b>Inbox patrol</b><span>Eight messages arrive. Which ones are real, and which are scams?</span><u>Play</u></button><button data-play="it-6"><b>Karinderya website</b><span>Use real HTML and CSS to make a menu page for Aling Nena.</span><u>Play</u></button></div><p id="score" style="margin-top:24px" aria-live="polite"></p></div></section>
+<section style="padding-top:0"><div class="wrap intro"><div><h2>The full game</h2></div><div><p id="fulltext">The full game with the town, classes and all the mini games is for Android.</p><p class="row" style="margin-top:20px"><a class="btn apk" href="https://github.com/aral-o-laro/aral-o-laro.github.io/releases/latest">Download for Android</a></p></div></div></section></main><div id="playbox" hidden></div>
+<footer><div class="wrap"><span>Aral o Laro</span><a href="tutorial.html">Tutorial</a><a href="faq.html">Q&amp;A</a><a href="feedback.html">Report a bug</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a><a data-mail hidden>Email</a><a data-fb hidden target="_blank" rel="noopener">Facebook</a></div></footer>
+<script src="settings.js"></script>
+<script src="site.js"></script>
+<script src="play/aral.js"></script>
+<script src="play/labs.js"></script>
+<script>
+{
+  const box = document.getElementById('playbox'), out = document.getElementById('score');
+  document.querySelectorAll('[data-play]').forEach(b => b.onclick = async () => {
+    box.hidden = false; document.body.style.overflow = 'hidden';
+    const r = await Aral.open('lab', { box, state: {}, topic: b.dataset.play });
+    box.hidden = true; document.body.style.overflow = ''; b.focus();
+    if (r) out.textContent = `${b.querySelector('b').textContent}: ${r.score}%. ${r.score >= 90 ? 'Ang galing!' : 'Subukan mo ulit, iba na ang laman.'}`;
+  });
+}
+</script>
+</body>
+</html>

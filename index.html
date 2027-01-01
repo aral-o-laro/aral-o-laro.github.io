@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aral o Laro: Filipino student life game for Android</title>
+<meta name="description" content="Free Filipino life simulation game. Pass your classes or play one more game? Explore the town, ride the jeepney and choose your own ending.">
+<link rel="canonical" href="https://aral-o-laro.github.io/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Aral o Laro"><meta property="og:title" content="Aral o Laro: Filipino student life game for Android"><meta property="og:description" content="Free Filipino life simulation game. Pass your classes or play one more game? Explore the town, ride the jeepney and choose your own ending."><meta property="og:url" content="https://aral-o-laro.github.io/"><meta property="og:image" content="https://aral-o-laro.github.io/img/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1b1626">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c9202f'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23ffd23c' stroke-width='6'/%3E%3C/svg%3E">
+<link rel="preload" href="img/aral.webp" as="image">
+<link rel="preload" href="fonts/bungee.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["VideoGame", "MobileApplication"], "name": "Aral o Laro", "alternateName": ["Laro o Aral", "Aral-o-Laro"], "url": "https://aral-o-laro.github.io/", "description": "A free Filipino student life simulation game for Android. Balance classes, family, work and games.", "image": ["https://aral-o-laro.github.io/img/share.jpg", "https://aral-o-laro.github.io/img/day-class.webp", "https://aral-o-laro.github.io/img/bayani.webp"], "operatingSystem": "Android", "applicationCategory": "GameApplication", "applicationSubCategory": "Life simulation", "gamePlatform": ["Android"], "genre": ["Life simulation", "Role-playing", "Educational"], "playMode": "SinglePlayer", "inLanguage": ["en", "fil"], "author": {"@type": "Organization", "name": "Aral o Laro", "url": "https://aral-o-laro.github.io/"}, "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "PHP"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Aral o Laro", "alternateName": "Laro o Aral", "url": "https://aral-o-laro.github.io/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Main"><a href="./">Aral o Laro</a><ul><li><a href="./" aria-current="page">Home</a></li><li><a href="play.html">Play online</a></li><li><a href="tutorial.html">Tutorial</a></li><li><a href="patch-notes.html">Patch notes</a></li><li><a href="faq.html">Q&amp;A</a></li><li><a href="feedback.html">Feedback</a></li><li><a href="support.html">Support us</a></li></ul></nav>
+<header class="hero" id="hero">
+  <h1 class="sr">Aral o Laro, a Filipino student life game for Android</h1>
+  <div class="side laro" aria-hidden="true"><img src="img/laro.webp" alt="" width="2560" height="1440"><div class="word">Laro</div></div>
+  <div class="side aral" aria-hidden="true"><img src="img/aral.webp" alt="" width="2560" height="1440" fetchpriority="high"><div class="word">Aral</div></div>
+  <div class="bar" aria-hidden="true"></div>
+  <input type="range" id="range" min="0" max="100" value="50" aria-label="Slide between the classroom and the PC shop">
+  <div class="knob" aria-hidden="true">O</div>
+  <div class="line"><p id="say" aria-live="polite"></p><a class="btn apk" href="https://github.com/aral-o-laro/aral-o-laro.github.io/releases/latest">Download for Android</a></div>
+</header>
+
+<main id="main">
+<div class="early"><div class="wrap"><p><b>Early version.</b> The game is still being built, so some parts will change. <a href="patch-notes.html" style="color:#fff">See what is new</a></p><ul class="meta" id="meta"></ul></div></div>
+
+<section class="day">
+  <div class="wrap"><h2>One day. You choose.</h2><p>You are a student in a Filipino town with family, friends, classes, jobs and a phone full of games. The clock never waits.</p></div>
+  <div class="reel" tabindex="0" aria-label="Pictures from the game">
+    <figure><div class="pic"><img src="img/day-room.webp" width="1600" height="900" alt="The student standing in his bedroom in the morning"><div class="clock">6:00 AM</div></div><figcaption>Gising na. Your bed is right there.</figcaption></figure>
+    <figure><div class="pic"><img src="img/day-town.webp" width="1600" height="900" loading="lazy" alt="A street corner in town with shops and a crossing"><div class="clock">7:30 AM</div></div><figcaption>Walk to school, or stop for food first.</figcaption></figure>
+    <figure><div class="pic"><img src="img/day-class.webp" width="1600" height="900" loading="lazy" alt="A classroom with students at their desks"><div class="clock">8:00 AM</div></div><figcaption>Prof. Santos is already writing on the board.</figcaption></figure>
+    <figure><div class="pic"><img src="img/day-library.webp" width="1600" height="900" loading="lazy" alt="The school library"><div class="clock">1:00 PM</div></div><figcaption>The library is quiet. So is your homework.</figcaption></figure>
+    <figure><div class="pic"><img src="img/day-pcshop.webp" width="1600" height="900" loading="lazy" alt="Dodong PC, a neon computer shop"><div class="clock">4:00 PM</div></div><figcaption>Dodong PC is open. Isa lang, promise.</figcaption></figure>
+    <figure><div class="pic"><img src="img/day-jeep.webp" width="1600" height="900" loading="lazy" alt="A red jeepney at sunset"><div class="clock">6:00 PM</div></div><figcaption>Catch the jeep before Mama starts texting.</figcaption></figure>
+  </div>
+</section>
+
+<section><div class="wrap intro"><div><h2>A Filipino life game about one hard choice</h2></div><div><p>Aral o Laro is a free student life simulation set in a Filipino town. Go to class, take exams, work part-time, ride the jeepney, and look after your family and barkada.</p><p>You can also spend all night at the computer shop. The game has more than 20 smaller games inside it, from a 5v5 hero battle to farming, racing, mystery and street games like piko and luksong tinik.</p></div></div></section>
+<section id="tutorials" style="padding-top:0"><div class="wrap"><div class="head"><h2>Learn how to play</h2></div><div class="tiles"><a class="tile aral big w4" href="tutorial.html#your-first-day"><img src="img/room.webp" alt="The student in his bedroom at the start of the game" loading="lazy" width="1600" height="900"><b>Your first day</b><span>Wake up, eat, and get to class before 8:00 AM.</span><u>Read the tutorial</u></a><a class="tile aral big w4" href="tutorial.html#pass-the-school-year"><img src="img/class.webp" alt="Classroom with Prof. Santos and students" loading="lazy" width="1600" height="900"><b>Pass the school year</b><span>You need an exam average of 75 and attendance of 80%.</span><u>Read the tutorial</u></a><a class="tile aral w4" href="tutorial.html#win-the-quiz-bee"><img src="img/hall.webp" alt="School hallway with classmates and a guard" loading="lazy" width="1600" height="900"><b>Win the quiz bee</b><span>Score 90 or higher on an exam and the school may send you as its representative.</span><u>Read the tutorial</u></a><a class="tile laro" href="tutorial.html#bayani-clash"><img src="img/bayani.webp" alt="Bayani Clash, a 5v5 battle with towers and lanes" loading="lazy" width="1600" height="900"><b>Bayani Clash</b><span>A 5v5 battle with 18 heroes. Destroy the enemy core to win.</span><u>Read the tutorial</u></a><a class="tile laro" href="tutorial.html#bukid-buhay"><img src="img/bukid.webp" alt="Bukid Buhay farm with a bahay kubo, crops and a river" loading="lazy" width="1600" height="900"><b>Bukid Buhay</b><span>Lolo left you a farm. Bring it, and the whole barangay, back to life.</span><u>Read the tutorial</u></a><a class="tile laro" href="tutorial.html#engkanto-online"><img src="img/engkanto.webp" alt="Engkanto Online lantern town seen from above" loading="lazy" width="1600" height="900"><b>Engkanto Online</b><span>An action RPG with jobs, crafting, dungeons and raids.</span><u>Read the tutorial</u></a><a class="tile laro" href="tutorial.html#alaga-quest"><img src="img/alaga.webp" alt="Alaga Quest map with a keeper and his first creature" loading="lazy" width="1600" height="900"><b>Alaga Quest</b><span>Meet 30 kinds of creatures and bring balance back to the islands.</span><u>Read the tutorial</u></a><a class="tile laro" href="tutorial.html#bantay-squad"><img src="img/bantay.webp" alt="Bantay Squad light tag match in a neon arena" loading="lazy" width="1600" height="900"><b>Bantay Squad</b><span>Five against five light tag. Nobody gets hurt.</span><u>Read the tutorial</u></a><a class="tile laro" href="tutorial.html#isla-ng-alon"><img src="img/isla.webp" alt="Isla ng Alon island village by the sea" loading="lazy" width="1600" height="900"><b>Isla ng Alon</b><span>Sail six islands, solve old machines and free the guardians.</span><u>Read the tutorial</u></a><a class="tile laro" href="tutorial.html#piko"><img src="img/piko.webp" alt="Playing piko with the numbered squares drawn on the court" loading="lazy" width="1600" height="900"><b>Piko</b><span>The street game you know, with a stone, a court and three chances.</span><u>Read the tutorial</u></a><a class="tile laro" href="tutorial.html#walang-iwanan"><img src="img/iwanan.webp" alt="Three friends with flashlights in a dark house" loading="lazy" width="1600" height="900"><b>Walang Iwanan</b><span>Three friends, six nights, six ghosts. Horror, so skip it if you scare easily.</span><u>Read the tutorial</u></a></div></div></section>
+<section class="install" id="install"><div class="wrap"><h2>Put it on your phone</h2><div><ol>
+  <li>On your Android phone, tap <strong>Download for Android</strong>.</li>
+  <li>When it finishes, open the file from your notifications or Downloads.</li>
+  <li>If Android asks, allow your browser to install apps.</li>
+  <li>Tap <strong>Install</strong>, then open the game and turn your phone sideways.</li>
+  <li>Go back to your phone settings and turn that permission off again.</li></ol>
+  <p>Only download the game from this page. Copies from other sites may have been changed.</p>
+  <p style="margin-top:24px"><a class="btn apk" href="https://github.com/aral-o-laro/aral-o-laro.github.io/releases/latest">Download for Android</a></p></div></div></section>
+<section class="donate"><div class="wrap"><div><h2>Help finish the game</h2><p>Share it with a friend, tell us what broke, or send a small donation.</p></div><div class="row"><a class="btn" href="feedback.html">Send feedback</a><a class="btn" href="support.html">Support us</a></div></div></section>
+</main>
+<footer><div class="wrap"><span>Aral o Laro</span><a href="tutorial.html">Tutorial</a><a href="faq.html">Q&amp;A</a><a href="feedback.html">Report a bug</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a><a data-mail hidden>Email</a><a data-fb hidden target="_blank" rel="noopener">Facebook</a></div></footer>
+<script src="settings.js"></script>
+<script src="site.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+/* slider */
+const hero = $("hero"), range = $("range");
+function set(v) {
+  v = Math.max(0, Math.min(100, v)); hero.style.setProperty("--x", v + "%"); range.value = v;
+  const s = v > 62 ? "Class starts at 8:00 AM." : v < 38 ? "“Last game na ’to.”" : "One student. Not enough hours.";
+  if ($("say").textContent !== s) $("say").textContent = s;
+}
+let auto = 0;
+const move = e => { const r = hero.getBoundingClientRect(); set((e.clientX - r.left) / r.width * 100); };
+hero.addEventListener("pointerdown", e => { if (e.target.closest("a")) return; cancelAnimationFrame(auto); hero.setPointerCapture(e.pointerId); hero.classList.add("drag"); move(e); });
+hero.addEventListener("pointermove", e => { if (hero.classList.contains("drag")) move(e); });
+["pointerup", "pointercancel"].forEach(n => hero.addEventListener(n, () => hero.classList.remove("drag")));
+range.addEventListener("input", () => { cancelAnimationFrame(auto); set(+range.value); });
+set(50);
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) { /* one short swing shows that it moves */
+  let t0; const run = t => { t0 ??= t; const u = (t - t0 - 900) / 2600; if (u > 0) set(50 + Math.sin(Math.min(u, 1) * Math.PI * 2) * 20 * (1 - Math.min(u, 1) * .3)); if (u < 1) auto = requestAnimationFrame(run); else set(50); };
+  auto = requestAnimationFrame(run);
+}
+
+}
+</script>
+</body>
+</html>
