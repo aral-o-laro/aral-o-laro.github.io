@@ -1,0 +1,83 @@
+# Posts Aral o Laro updates to Discord.
+#   1. When you publish a release that is not a pre-release (new game version)
+#   2. When you add a new dated <article> to patch-notes.html
+#   3. By hand: Actions tab > Discord announcements > Run workflow
+#
+# Needs one repository SECRET:      DISCORD_WEBHOOK   (the webhook link, keep it private)
+# Optional repository VARIABLE:     DISCORD_ROLE_ID   (the role to ping)
+name: Discord announcements
+
+on:
+  release:
+    types: [released]
+  push:
+    branches: [main]
+    paths: [patch-notes.html]
+  workflow_dispatch:
+    inputs:
+      what:
+        description: What to post
+        type: choice
+        options: [test message, latest release]
+        default: test message
+
+permissions:
+  contents: read
+
+jobs:
+  announce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Post to Discord
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          DISCORD_ROLE_ID: ${{ vars.DISCORD_ROLE_ID }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat > "$RUNNER_TEMP/announce.mjs" <<'JS'
+          import { readFileSync } from 'node:fs';
+          const { DISCORD_WEBHOOK, DISCORD_ROLE_ID, GH_TOKEN, GITHUB_REPOSITORY, GITHUB_EVENT_NAME, GITHUB_EVENT_PATH } = process.env;
+          const SITE = 'https://aral-o-laro.github.io/', event = JSON.parse(readFileSync(GITHUB_EVENT_PATH, 'utf8'));
+          const stop = m => { console.log('::error::' + m); process.exit(1); };
+          const hook = (DISCORD_WEBHOOK || '').trim();
+          if (!/^https:\/\/(\w+\.)?discord(app)?\.com\/api\/(v\d+\/)?webhooks\/\d+\/[\w-]+$/.test(hook)) stop('The DISCORD_WEBHOOK secret is missing or is not a Discord webhook link.');
+
+          const cut = (s, n) => s.length > n ? s.slice(0, n - 60).replace(/\n[^\n]*$/, '') + `\n\n[Read the rest](${SITE}patch-notes.html)` : s;
+          const github = (path, raw) => fetch(`https://api.github.com/repos/${GITHUB_REPOSITORY}/${path}`, { headers: { authorization: `Bearer ${GH_TOKEN}`, accept: raw ? 'application/vnd.github.raw+json' : 'application/vnd.github+json' } });
+
+          const fromRelease = r => ({
+            title: 'Version ' + r.tag_name.replace(/^v/, '') + ' is out!', url: SITE, color: 0xc9202f, timestamp: r.published_at,
+            description: cut((r.body || '').replace(/<!--[\s\S]*?-->/g, '').replace(/\r/g, '').trim() || 'A new version is ready.', 3500) + `\n\n**[Download for Android](${SITE})**\nInstall it over your old version so you keep your save.`,
+            image: { url: SITE + 'img/share.jpg' }, footer: { text: 'Aral o Laro' },
+          });
+
+          const text = h => h.replace(/<\/?(b|strong)>/g, '**').replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#0?39;|&rsquo;/g, "'").replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+          const dated = html => [...html.replace(/<!--[\s\S]*?-->/g, '').matchAll(/<article\b[^>]*>([\s\S]*?)<\/article>/g)].map(m => m[1]).filter(a => /<time\b/.test(a))
+            .map(a => ({ title: text(a.match(/<h2[^>]*>([\s\S]*?)<\/h2>/)?.[1] || 'Update'), date: a.match(/datetime="([^"]*)"/)?.[1] || '', items: [...a.matchAll(/<li[^>]*>([\s\S]*?)<\/li>/g)].map(m => text(m[1])) }));
+          const fromPage = a => ({ title: a.title, url: SITE + 'patch-notes.html', color: 0xffd23c, description: cut(a.items.map(i => '- ' + i).join('\n') || 'See the patch notes page.', 3500), footer: { text: 'Aral o Laro' } });
+
+          let embeds = [], ping = true;
+          if (GITHUB_EVENT_NAME === 'release') embeds = [fromRelease(event.release)];
+          else if (GITHUB_EVENT_NAME === 'push') {
+            const page = async ref => { const r = await github(`contents/patch-notes.html?ref=${ref}`, true); return r.ok ? r.text() : r.status === 404 ? null : stop('GitHub answered ' + r.status); };
+            const before = /^0+$/.test(event.before) ? null : await page(event.before), after = await page(event.after);
+            if (before === null || after === null) console.log('Nothing to compare with.');
+            else { const key = a => a.title + '|' + a.date, old = new Set(dated(before).map(key)); embeds = dated(after).filter(a => !old.has(key(a))).slice(0, 5).map(fromPage); }
+          } else if (event.inputs?.what === 'latest release') {
+            const r = await github('releases/latest'); if (!r.ok) stop('No published release found.'); embeds = [fromRelease(await r.json())];
+          } else { ping = false; embeds = [{ title: 'Test message', description: 'The patch announcements are connected. You can delete this.', color: 0xffd23c }]; }
+          if (!embeds.length) { console.log('No new dated article, so nothing was posted.'); process.exit(0); }
+
+          const role = ping && /^\d+$/.test((DISCORD_ROLE_ID || '').trim()) ? DISCORD_ROLE_ID.trim() : '';
+          for (const embed of embeds) {
+            const body = JSON.stringify({ username: 'Aral o Laro Updates', content: role ? `<@&${role}>` : '', allowed_mentions: { parse: [], roles: role ? [role] : [] }, embeds: [embed] });
+            for (let i = 0; ; i++) {
+              const r = await fetch(hook + '?wait=true', { method: 'POST', headers: { 'content-type': 'application/json' }, body });
+              if (r.ok) { console.log('Posted: ' + embed.title); break; }
+              if (r.status !== 429 || i === 3) stop(`Discord answered ${r.status}: ${(await r.text()).slice(0, 300)}`);
+              await new Promise(d => setTimeout(d, (Number(r.headers.get('retry-after')) || 2) * 1000));
+            }
+          }
+          JS
+          node "$RUNNER_TEMP/announce.mjs"
