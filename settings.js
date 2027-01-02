@@ -9,9 +9,9 @@
 const SETTINGS = {
 
   // Support us page
-  gcashName: "",      // example: "J*** D."
+  gcashName: "AralOLaro or JA*****H M.",   // what donors see
   gcashNumber: "",    // example: "09XX XXX XXXX"
-  gcashQr: "",        // example: "img/gcash-qr.png"
+  gcashQr: "img/gcash-qr.png",
   donateLink: "",     // example: your Ko-fi or PayPal.me link
 
   // Feedback page

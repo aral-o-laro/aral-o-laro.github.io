@@ -131,6 +131,7 @@ footer .wrap{gap:10px 28px}
 dialog h2{font-size:clamp(1.5rem,4vw,2.25rem);color:var(--red);margin-bottom:8px}dialog.aral h2{color:var(--blu)}dialog img{height:auto}dialog .x{min-height:44px}
 .new{font-weight:700;color:var(--red);margin-top:8px}
 .all{margin-top:36px}
+#qr{display:block;width:min(100%,320px);height:auto;background:#fff;border-radius:12px;margin-bottom:16px}#qrbox p{margin:0 0 12px}
 #tutorials .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}#tutorials .tile{grid-column:auto}@media(max-width:999px){#tutorials .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:540px){#tutorials .tiles{grid-template-columns:minmax(0,1fr)}}
 .more{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-top:20px}.more img{width:100%;height:auto;border-radius:10px}
 @media(max-width:1100px){.nav{flex-wrap:wrap;padding-top:4px}.nav ul{margin:0 calc(var(--g)*-1);padding:0 calc(var(--g) - 11px);width:100vw}.nav>a{padding:10px 0 2px}.nav li a{padding:10px 11px}.hero{height:calc(92svh - 84px)}html{scroll-padding-top:110px}}

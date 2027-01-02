@@ -40,7 +40,7 @@
   /* support page */
   if ($('donate') && (S.gcashNumber || S.gcashQr || S.donateLink)) {
     $('donate').hidden = false; $('soon').hidden = true;
-    if (S.gcashQr) { $('qr').src = S.gcashQr; $('qr').hidden = false; }
+    if (S.gcashQr) { $('qr').src = $('qsave').href = S.gcashQr; $('qname').textContent = S.gcashName; $('qrbox').hidden = false; }
     if (S.gcashNumber) { $('gcash').hidden = false; $('gnum').textContent = S.gcashNumber; $('gname').textContent = S.gcashName; }
     $('copy').onclick = async () => { try { await navigator.clipboard.writeText(S.gcashNumber.replace(/\s/g, '')); $('copy').textContent = 'Number copied'; } catch { $('copy').textContent = 'Press and hold the number'; } };
     if (S.donateLink) { $('dlink').href = S.donateLink; $('dlink').hidden = false; }
