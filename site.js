@@ -10,7 +10,7 @@
   /* download button: looks for the newest release that has an APK */
   const soon = () => all('.apk').forEach(a => { a.textContent = 'Download coming soon'; a.classList.add('off'); a.removeAttribute('href'); });
   const show = list => {
-    const r = list.find(x => x.a); if (!r) return soon();
+    const r = list.find(x => x.a); if (!r) return; /* keep the built-in direct link if the API is unavailable */
     all('.apk').forEach(a => a.href = r.a);
     if ($('meta')) $('meta').replaceChildren(...['Version ' + r.v, Math.round(r.s / 1e6) + ' MB'].map(t => { const l = document.createElement('li'); l.textContent = t; return l; }));
     if ($('releases')) $('releases').replaceChildren(...list.filter(x => x.a).map(x => { const d = document.createElement('article'), h = document.createElement('div'), t = document.createElement('h2'), m = document.createElement('time'), u = document.createElement('ul');
@@ -18,10 +18,10 @@
       (x.b || 'New version').split('\n').map(l => l.replace(/^[\s*#-]+/, '').replace(/\*\*/g, '').trim()).filter(Boolean).forEach(l => { const i = document.createElement('li'); i.textContent = l; u.append(i); }); h.append(t, m); d.append(h, u); return d; }));
   };
   if (document.querySelector('.apk') || $('releases')) {
-    let saved; try { saved = JSON.parse(sessionStorage.getItem('releases')); } catch {}
+    let saved; try { saved = JSON.parse(sessionStorage.getItem('releases_v1')); } catch {}
     if (saved) show(saved); else fetch(`https://api.github.com/repos/${REPO}/releases?per_page=20`).then(r => r.ok ? r.json() : Promise.reject()).then(j => {
       const list = j.filter(x => !x.draft && !x.prerelease).map(x => { const a = x.assets.find(f => f.name.endsWith('.apk')); return { v: x.tag_name.replace(/^v/, ''), d: x.published_at, b: x.body, a: a && a.browser_download_url, s: a && a.size }; });
-      try { sessionStorage.setItem('releases', JSON.stringify(list)); } catch {} show(list);
+      try { sessionStorage.setItem('releases_v1', JSON.stringify(list)); } catch {} show(list);
     }).catch(() => {}); /* if GitHub is busy, the button still opens the releases page */
   }
 
