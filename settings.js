@@ -18,6 +18,6 @@ const SETTINGS = {
   feedbackForm: "",   // link to your Google Form
 
   // Contact (use an email you are happy to make public)
-  email: "",
+  email: "aral.o.laro@gmail.com",
   facebook: "",       // full link to your page
 };
